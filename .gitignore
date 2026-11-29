@@ -1,0 +1,5 @@
+# Never commit the private plans or cost sheet: they live in Google Drive only
+drive-private-files/
+*.pdf
+.DS_Store
+Thumbs.db
