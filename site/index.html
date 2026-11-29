@@ -76,7 +76,7 @@ p{margin:0}
 /* Locked content */
 .lockable{position:relative;display:block}
 .zoom.lockable{position:relative;display:block}
-#unitZoom,#mpBtn,#pbPrice{cursor:pointer}
+#unitZoom,#mpBtn{cursor:pointer}
 .enq-flash{animation:flash 1.6s ease-out 1}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,43,58,.55)}100%{box-shadow:0 0 0 18px rgba(217,43,58,0)}}
 .blurtxt{filter:blur(7px);user-select:none}
@@ -515,7 +515,7 @@ table{border-collapse:collapse;width:100%}
         <div>
           <p class="pb-label">Choose a floor</p>
           <div class="floors" id="floors" role="radiogroup" aria-label="Floor"></div>
-          <p class="pb-hint">Higher floors cost a little more. Enquire to get the exact price on every floor.</p>
+          <p class="pb-hint">Higher floors add a floor rise of ₹25 per sq ft per floor, plus 5% GST.</p>
         </div>
         <div aria-live="polite">
           <p class="pb-what" id="pbWhat">3 BHK on the 5th floor</p>
@@ -531,7 +531,7 @@ table{border-collapse:collapse;width:100%}
             </div>
           </div>
           <div class="pb-cta">
-            <button class="btn btn-red" type="button" id="unlockPrices">Get floor-wise prices</button>
+            <button class="btn btn-red" type="button" id="unlockPrices" hidden>Get floor-wise prices</button>
             <a class="btn btn-red" id="sheetWa" href="#" target="_blank" rel="noopener" hidden>Send me this price</a>
             <a class="btn btn-ghost" href="#visit">Book a site visit</a>
           </div>
@@ -656,12 +656,12 @@ table{border-collapse:collapse;width:100%}
     <div class="sec-head">
       <div>
         <h2>Where your tower sits.</h2>
-        <p class="lede">Phase I is Towers 5 to 11, around the central podium. Tap the plan or a tower to enquire and get the full masterplan and floor plans.</p>
+        <p class="lede">Phase I is Towers 5 to 11, around the central podium. Tap the plan to enlarge it, or a tower to enquire and get its floor plan.</p>
       </div>
     </div>
     <div class="mp-grid">
-      <button class="zoom mp lockable" type="button" id="mpBtn" aria-label="Enquire to get the masterplan">
-        <img id="mpImg" src="images/blur-masterplan.webp" alt="Masterplan of Salarpuria Inspire showing 14 towers, the club and the podium" loading="lazy" width="1600" height="1231">
+      <button class="zoom mp lockable" type="button" id="mpBtn" aria-label="Enlarge the masterplan">
+        <img id="mpImg" src="images/masterplan.webp" alt="Masterplan of Salarpuria Inspire showing 14 towers, the club and the podium" loading="lazy" width="1600" height="1231">
         
         <span class="pin" style="left:65.5%;top:65%">6<span class="pw"> open</span></span>
         <span class="pin" style="left:56.8%;top:80.5%">8<span class="pw"> open</span></span>
@@ -765,7 +765,7 @@ table{border-collapse:collapse;width:100%}
   <div class="wrap faq-grid">
     <div><h2>Questions buyers ask.</h2><p class="lede">Anything else, ask us on WhatsApp.</p></div>
     <div class="faq">
-      <details open><summary>Are the prices really all-inclusive?</summary><div class="ans">Yes. The 1st-floor prices of ₹1.59 Cr, ₹1.85 Cr, ₹2.05 Cr and ₹2.20 Cr include GST and all charges. Higher floors add a small floor rise; we send the exact price on every floor when you enquire.</div></details>
+      <details open><summary>Are the prices really all-inclusive?</summary><div class="ans">Yes. The 1st-floor prices of ₹1.59 Cr, ₹1.85 Cr, ₹2.05 Cr and ₹2.20 Cr include GST and all charges. Higher floors add a small floor rise; ₹25 per sq ft per floor, plus 5% GST, already shown on this page.</div></details>
       <details><summary>How much do I pay to book?</summary><div class="ans">₹3,15,000 for every flat type, paid directly to the developer. It counts towards your own share of the price.</div></details>
       <details><summary>Which towers have which flats?</summary><div class="ans">The 3 BHK (1,442 sq ft) is in Tower 10. The 3 BHK Large is in Towers 6, 8, 10 and 11. The 3.5 BHK and 4 BHK are in Towers 6, 8 and 11. Tower 9, opening next, has 3 BHK Large and 4 BHK homes.</div></details>
       <details><summary>What is the difference between carpet area and the size in the price list?</summary><div class="ans">Carpet area is the usable floor inside your walls. The size in the price list is the chargeable area, which also counts balconies, walls and a share of common areas. A 4 BHK has 1,333 sq ft of carpet area and is priced on 2,025 sq ft.</div></details>
@@ -847,7 +847,7 @@ table{border-collapse:collapse;width:100%}
 /* ==========================================================
    CONFIG: prices, towers and contacts for inspire.atengroup.co
    Starting prices and sizes match the Aten Realty cost sheet (November 2026).
-   Floor-wise prices, the cost sheet, the masterplan and the floor plans are NOT
+   The cost sheet and the floor plans are NOT
    in this file. They come from the Apps Script backend (project_private tab)
    only after a visitor confirms their email and a row is saved in project_leads.
    ========================================================== */
@@ -859,6 +859,8 @@ const CONFIG = {
   phone: '+919903611999',
   whatsapp: '919903611999',
   bookingAmount: 315000,
+  floorRisePerSqft: 25,   // floor rise per sq ft per floor above the 1st
+  floorRiseGst: 0.05,     // GST on the floor rise
   floors: 12,
   towersOpen: [6, 8, 10, 11],
   towerNext: 9,
@@ -898,9 +900,9 @@ const store = {
 };
 
 const state = { type: '3', floor: 5, dp: 20, tenure: 20, rate: 8.5, unlocked: false, items: {} };
-const rise = () => Number(state.items.floor_rise_per_sqft);
-const gst = () => Number(state.items.floor_rise_gst);
-const pricesOpen = () => state.unlocked && rise() > 0 && gst() >= 0;
+const rise = () => CONFIG.floorRisePerSqft;
+const gst = () => CONFIG.floorRiseGst;
+const pricesOpen = () => true;
 const priceOf = (t, floor) => { const r = roundHE(t.size * rise() * (floor - 1) * (1 + gst())); return { total: t.base + r, rise: r }; };
 const fileUrl = key => state.unlocked ? state.items[key] : '';
 
@@ -1003,8 +1005,6 @@ function render() {
 
 function renderGated() {
   const mp = fileUrl('masterplan');
-  $('#mpImg').src = mp || 'images/blur-masterplan.webp';
-  $('#mpBtn').setAttribute('aria-label', mp ? 'Enlarge the masterplan' : 'Enquire to get the masterplan');
   $('#tplanBtns').innerHTML = CONFIG.towerPlans.map((p, i) => `<button class="btn btn-line" type="button" data-plan="${i}">${p.label}</button>`).join('');
   $('#costBtn').textContent = state.unlocked && state.items.pack ? 'Download prices and plans (ZIP)' : 'Get the cost sheet (PDF)';
 }
@@ -1032,7 +1032,7 @@ function downloadPack() {
   return true;
 }
 $('#unitZoom').addEventListener('click', () => gate('Floor plan', () => { const t = T(state.type); openLB(fileUrl(t.key), `${t.name}: ${t.rooms}, ${t.carpet} carpet area. Indicative layout.`); }));
-$('#mpBtn').addEventListener('click', () => gate('Masterplan', () => openLB(fileUrl('masterplan'), 'Masterplan. Phase I: Towers 5–11.')));
+$('#mpBtn').addEventListener('click', () => openLB('images/masterplan.webp', 'Masterplan. Phase I: Towers 5–11.'));
 $('#tplanBtns').addEventListener('click', e => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   const p = CONFIG.towerPlans[+b.dataset.plan];
@@ -1042,7 +1042,6 @@ $('#costBtn').addEventListener('click', () => gate('Cost sheet', downloadPack));
 $('#costFoot').addEventListener('click', e => { e.preventDefault(); gate('Cost sheet', downloadPack); });
 $('#uPlanBtn').addEventListener('click', () => gate('Floor plan', () => $('#unitZoom').click()));
 $('#unlockPrices').addEventListener('click', () => gate('Floor-wise prices', () => {}));
-$('#pbPrice').addEventListener('click', () => { if (!pricesOpen()) goEnquiry('Floor-wise prices'); });
 
 /* ---------- EMI settings ---------- */
 $('#emiToggle').addEventListener('click', e => { const s = $('#emiSet'); s.hidden = !s.hidden; e.currentTarget.setAttribute('aria-expanded', String(!s.hidden)); e.currentTarget.textContent = s.hidden ? 'Change' : 'Done'; });
