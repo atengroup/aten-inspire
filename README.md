@@ -64,11 +64,13 @@ After you change a file in that Drive folder, run `linkInspireFiles` again.
 
 ## How a lead comes in
 
-1. Floor plans, the masterplan and floor-wise prices show blurred. Tapping one scrolls to the enquiry form.
-2. The visitor enters name, mobile and email and confirms a 6-digit code sent by email.
-3. A row is saved in **project_leads** (`project_slug = salarpuria-inspire`). The ZIP of the price list and plans downloads automatically, and the page opens up.
+1. The floor plans and floors 3 to 12 of the cost sheet show blurred. Tapping one, or "Join the Tower 9 list", scrolls to the enquiry form.
+2. The visitor enters a name and mobile number, with email optional. There is no code to confirm: the form calls `project.enquire` directly.
+3. A row is saved in **project_leads** (`project_slug = salarpuria-inspire`), with the email, if given, added to the `action` text. The ZIP of the price list and plans downloads automatically, and the page opens up.
+
+Spam protection: at most 8 enquiries per mobile number per hour and 300 per project per hour. The same action from the same person within 30 minutes is saved once.
 
 ## Test before sharing
 
 - Open the site in a private window. The plans and prices should be blurred.
-- Enquire with your own email. A row should appear in `project_leads`, the ZIP should download, and the plans and prices should open.
+- Enquire with your own number. A row should appear in `project_leads`, the ZIP should download, and the plans and prices should open.

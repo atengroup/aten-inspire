@@ -179,6 +179,7 @@ const ROUTES = {
   'testimonial.delete': (d, ctx) => deleteTestimonial_(d, ctx),
   'upload': (d, ctx) => upload_(d, ctx),
   'project.unlock': (d, ctx) => unlockProject_(d, ctx),
+  'project.enquire': (d) => enquireProject_(d),
 
   // ---- admin ----
   'admin.projects.list': (d, ctx) => { requireAdmin_(ctx); return { items: readAll_('projects').map(parseProject_) }; },
@@ -632,6 +633,60 @@ function unlockProject_(d, ctx) {
   }
   const items = {};
   rows.forEach(r => { items[String(r.key)] = r.value; });
+  return { slug: slug, items: items };
+}
+
+/**
+ * Direct enquiry from a project landing page: no login, no email code.
+ * data: { project_slug, project_title, action, name, phone, email? }
+ * Saves a row in project_leads (linked to a users row found by phone or email)
+ * and returns that project's private items (cost sheet, plans, ZIP pack).
+ */
+function enquireProject_(d) {
+  const slug = slugify_(d.project_slug);
+  if (!slug) throw httpError_('Missing project', 400);
+  const name = clean_(d.name);
+  if (!name) throw httpError_('Please enter your name', 400);
+  const phone = normalizePhone_(d.phone);
+  if (!/^\+91[6-9]\d{9}$/.test(phone)) throw httpError_('Enter a valid 10-digit mobile number', 400);
+  const email = d.email ? normalizeEmail_(d.email) : '';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw httpError_('Enter a valid email address', 400);
+
+  // flood protection: 8 per number per hour, 300 per project per hour
+  const cache = CacheService.getScriptCache();
+  const pk = 'penq_' + sha256_(phone), gk = 'penq_all_' + slug;
+  const pc = Number(cache.get(pk) || 0), gc = Number(cache.get(gk) || 0);
+  if (pc >= 8 || gc >= 300) throw httpError_('Too many requests. Please call or WhatsApp us instead.', 429);
+  cache.put(pk, String(pc + 1), 3600); cache.put(gk, String(gc + 1), 3600);
+
+  const now = new Date().toISOString();
+  let user = findByNormalized_('users', 'phone', phone, normalizePhone_) ||
+             (email ? findByNormalized_('users', 'email', email, normalizeEmail_) : null);
+  if (!user) {
+    user = insertRow_('users', { uid: 'phone:' + phone, name: name, phone: phone, email: email, last_seen: now });
+  } else {
+    const patch = { last_seen: now };
+    if (!user.name) patch.name = name;
+    if (!user.phone) patch.phone = phone;
+    if (email && !user.email) patch.email = email;
+    updateRow_('users', user.id, patch);
+  }
+
+  let action = clean_(d.action) || 'Enquiry';
+  if (email) action = (action + ' | email: ' + email).slice(0, 2000);
+  const since = new Date(Date.now() - 30 * 60000).toISOString();
+  const dup = readAll_('project_leads').some(r =>
+    String(r.user_id) === String(user.id) && String(r.project_slug) === slug &&
+    String(r.action) === action && String(r.created_at) > since);
+  if (!dup) {
+    const row = insertRow_('project_leads', {
+      user_id: user.id, name: name, phone: phone, project_slug: slug,
+      project_title: clean_(d.project_title) || slug, action: action, status: 'New',
+    });
+    notifyNewLead_('project_leads', row);
+  }
+  const items = {};
+  readAll_('project_private').filter(r => String(r.project_slug) === slug).forEach(r => { items[String(r.key)] = r.value; });
   return { slug: slug, items: items };
 }
 
