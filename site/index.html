@@ -71,7 +71,7 @@ p{margin:0}
 .brand .lg-x{width:1px;height:28px;background:var(--line)}
 .brand .lg-s{height:24px;width:auto}
 .nav{display:flex;gap:4px;margin-left:auto}
-.nav a{white-space:nowrap;font-size:15px;color:var(--ink-2);text-decoration:none;padding:8px 12px;position:relative}
+.nav a{font-size:15px;color:var(--ink-2);text-decoration:none;padding:8px 12px;position:relative}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--forest);transform:scaleX(0);transition:transform .25s var(--ease);transform-origin:left}
 .nav a:hover{color:var(--ink)}
 .nav a:hover::after{transform:scaleX(1)}
@@ -80,7 +80,8 @@ p{margin:0}
 
 /* Hero */
 .hero{position:relative;height:calc(100vh - var(--head));min-height:600px;max-height:900px;color:#fff;overflow:hidden;background:var(--forest)}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;image-rendering:auto}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:scale(1.04);animation:settle 2.4s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,24,19,.0) 30%,rgba(14,24,19,.35) 55%,rgba(14,24,19,.86) 100%),linear-gradient(90deg,rgba(14,24,19,.45) 0%,rgba(14,24,19,0) 55%)}
 .hero-in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding-bottom:64px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
@@ -181,8 +182,7 @@ p{margin:0}
 .cs-top small{display:block;font-size:12.5px;color:var(--sage);font-weight:600}
 .cs-top b{display:block;margin-top:6px;font-size:26px;font-weight:300;letter-spacing:-.01em}
 .cs-top span{font-size:13.5px;color:var(--on-forest-2);white-space:nowrap}
-.cs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.cs-table{width:100%;min-width:480px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cs-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .cs-table th,.cs-table td{padding:13px 18px;text-align:right;white-space:nowrap;font-size:14.5px}
 .cs-table th:first-child,.cs-table td:first-child{text-align:left;padding-left:30px}
 .cs-table th:last-child,.cs-table td:last-child{padding-right:30px}
@@ -199,80 +199,6 @@ p{margin:0}
 .cs-card.open{transform:none}
 @media (max-width:1100px){.cs{grid-template-columns:1fr;gap:48px}}
 @media (max-width:720px){.cs-card{transform:none}.cs-table th,.cs-table td{padding:11px 8px;font-size:12.5px}.cs-table th:first-child,.cs-table td:first-child{padding-left:14px}.cs-table th:last-child,.cs-table td:last-child{padding-right:14px}.cs-top{padding:20px 16px}.cs-top b{font-size:21px}.cs-pill{font-size:13.5px;padding:11px 16px;bottom:28px}}
-
-/* Hero price board */
-.board{list-style:none;margin:14px 0 0;padding:0}
-.board li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
-.board li span{font-size:15px}
-.board li span small{display:block;font-size:12.5px;color:rgba(255,255,255,.7)}
-.board li b{font-size:24px;font-weight:300;letter-spacing:-.01em;white-space:nowrap}
-.tw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tw-row a{display:inline-flex;align-items:center;height:30px;padding:0 11px;font-size:13px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28)}
-.tw-row a.next{background:transparent;border-style:dashed;font-weight:600}
-.tw-row a:hover{background:rgba(255,255,255,.28)}
-
-/* All-inclusive comparison */
-.vs{text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
-.vs > div{padding:32px 34px}
-.vs-a{background:var(--mist)}
-.vs-b{background:var(--forest);color:var(--on-forest)}
-.vs small{display:block;font-size:13.5px;font-weight:600;color:var(--muted)}
-.vs-b small{color:var(--sage)}
-.vs b{display:block;margin-top:8px;font-size:clamp(32px,3.4vw,46px);font-weight:200;letter-spacing:-.02em;line-height:1.05}
-.vs-a b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
-.vs ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:15.5px}
-.vs li{display:flex;gap:12px;align-items:baseline}
-.vs-a li::before{content:"×";flex:none;width:14px;color:#a33a32;font-weight:600}
-.vs-b li::before{content:"";flex:none;width:12px;height:7px;border-left:1.5px solid var(--sage);border-bottom:1.5px solid var(--sage);transform:rotate(-45deg) translateY(-3px)}
-
-/* Price finder extras */
-.pb-towers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-.twc{all:unset;box-sizing:border-box;cursor:pointer;height:44px;min-width:54px;padding:0 14px;border:1px solid var(--forest-line);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--on-forest)}
-.twc:hover{border-color:var(--on-forest)}
-.twc[aria-checked="true"]{background:var(--on-forest);color:var(--forest);border-color:var(--on-forest)}
-.twc.next{border-style:dashed;color:var(--on-forest-2);font-weight:500}
-.twc:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 0;border-top:1px solid var(--forest-line)}
-.pb-grid div{padding:12px 0;border-bottom:1px solid var(--forest-line)}
-.pb-grid div:nth-child(odd){padding-right:16px}
-.pb-grid div:nth-child(even){padding-left:16px;border-left:1px solid var(--forest-line)}
-.pb-grid dt{font-size:13px;color:var(--on-forest-2)}
-.pb-grid dd{margin:2px 0 0;font-size:19px;font-weight:600}
-.pb-emi-line{margin-top:12px;font-size:13.5px;color:var(--on-forest-2)}
-
-/* Tower 9 band */
-.t9{background:var(--stone)}
-.t9-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
-.t9-badge{width:120px;height:120px;border:1px dashed var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--forest)}
-.t9-badge b{font-size:44px;font-weight:200;line-height:1}
-.t9-badge span{font-size:12.5px;font-weight:600}
-.t9 h3{font-size:30px;font-weight:300}
-.t9 p{margin-top:8px;color:var(--ink-2);max-width:60ch}
-
-/* Typical floors */
-.typ{margin-top:28px}
-.typ p.t{font-weight:600;margin-bottom:6px}
-.typ table{width:100%;border-collapse:collapse;font-size:14.5px}
-.typ td{padding:9px 0;border-bottom:1px solid var(--line-soft)}
-.typ td:first-child{width:36px;font-weight:700;color:var(--forest)}
-.typ td:last-child{text-align:right;white-space:nowrap;font-weight:600}
-.typ small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
-
-/* Around you */
-.around{margin:26px 0 0;padding:0}
-.around div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--forest-line);font-size:15.5px}
-.around dt{color:var(--on-forest-2)}
-.around dd{margin:0}
-
-/* Buying here */
-.buy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
-.buy div{padding:28px 26px 0 0}
-.buy div + div{padding-left:26px;border-left:1px solid var(--line)}
-.buy h3{font-size:21px}
-.buy p{margin-top:10px;color:var(--ink-2);font-size:15.5px}
-
-@media (max-width:1100px){.buy{grid-template-columns:1fr 1fr}.buy div:nth-child(3){padding-left:0;border-left:0}.buy div{padding-bottom:26px;border-bottom:1px solid var(--line)}.t9-in{grid-template-columns:auto 1fr}.t9-in .btn{grid-column:1/-1;justify-self:start}}
-@media (max-width:720px){.vs{grid-template-columns:1fr}.vs > div{padding:24px}.buy{grid-template-columns:1fr}.buy div,.buy div + div{padding-left:0;border-left:0}.t9-in{grid-template-columns:1fr;gap:20px}.t9-badge{width:88px;height:88px}.t9-badge b{font-size:34px}.pb-grid dd{font-size:16px}.around div{grid-template-columns:1fr;gap:2px}}
 
 /* Life at Inspire */
 .mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
@@ -395,20 +321,6 @@ p{margin:0}
 .legal{margin-top:44px;font-size:12.5px;color:var(--muted);display:grid;gap:8px;max-width:110ch}
 .legal b{color:var(--ink-2);font-weight:600}
 
-/* Enquiry popup */
-.enq-dlg{border:0;padding:0;width:min(640px,94vw);max-height:92vh;overflow:auto;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(14,24,19,.45)}
-.enq-dlg::backdrop{background:rgba(14,24,19,.72);backdrop-filter:blur(3px)}
-.enq-dlg[open]{animation:dlgIn .35s var(--ease)}
-@keyframes dlgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.enq-dlg .x{all:unset;position:absolute;top:12px;right:12px;z-index:2;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:200;line-height:1;color:var(--ink-2)}
-.enq-dlg .x:hover{color:var(--ink)}
-.enq-dlg .x:focus-visible{outline:2px solid var(--leaf)}
-.enq-dlg-logos{display:flex;align-items:center;gap:16px;padding:22px 40px 0}
-.enq-dlg-logos img{height:28px;width:auto}
-.enq-dlg-logos img + img{height:20px}
-.enq-dlg .form{border:0;padding:22px 40px 36px}
-@media (max-width:720px){.enq-dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0}.enq-dlg-logos{padding:18px 20px 0}.enq-dlg .form{padding:18px 20px 28px}}
-
 /* Floating + mobile bar */
 .float{position:fixed;right:22px;bottom:22px;z-index:50}
 .wa{width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
@@ -504,7 +416,7 @@ p{margin:0}
   .pin .pw{display:none}
   .toast{bottom:90px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}.hero-img{transform:none}}
 </style>
 
 <script type="application/ld+json">
@@ -529,6 +441,7 @@ p{margin:0}
       <a href="#residences">Residences</a>
       <a href="#cost-sheet">Cost sheet</a>
       <a href="#life">Amenities</a>
+      <a href="#inside">Specifications</a>
       <a href="#masterplan">Masterplan</a>
       <a href="#location">Location</a>
       <a href="#faq">FAQ</a>
@@ -541,7 +454,7 @@ p{margin:0}
 <main id="main">
 
 <section class="hero" id="top">
-  <img class="hero-img" src="images/hero.webp" alt="Salarpuria Inspire towers at dusk, seen from the road" width="2560" height="1441" fetchpriority="high">
+  <img class="hero-img" src="images/hero.webp" alt="Salarpuria Inspire towers at dusk, seen from the road" width="1672" height="941" fetchpriority="high">
   <p class="hero-mark">Artist's impression</p>
   <div class="wrap hero-in">
     <div class="hero-grid">
@@ -554,12 +467,13 @@ p{margin:0}
           <a class="arrow-link" href="#residences">Explore the residences</a>
         </div>
       </div>
-      <aside class="hero-card" aria-label="All-inclusive price board">
+      <aside class="hero-card" aria-label="Price and availability">
         <p class="status"><i aria-hidden="true"></i><span id="badgeText">Booking open in Towers 6, 8, 10 and 11</span></p>
-        <p class="from">All-inclusive starting prices, <span data-date>November 2026</span></p>
-        <ul class="board" id="board"></ul>
+        <p class="from">Starting from</p>
+        <p class="price">₹1.59 Cr</p>
+        <p class="note">All-inclusive, with GST and all charges</p>
         <p class="row"><span>Booking amount</span><b>₹3.15 L</b></p>
-        <div class="tw-row" id="heroTowers"></div>
+        <p class="row" style="margin-top:0;border-top:0;padding-top:8px"><span>RERA possession</span><b>August 2031</b></p>
       </aside>
     </div>
   </div>
@@ -575,19 +489,7 @@ p{margin:0}
       <div><b>14 towers</b><span>Basement + ground + 12 floors</span></div>
       <div><b>71%</b><span>Open space</span></div>
       <div><b>27,000 sq ft</b><span>Club Inspire</span></div>
-      <div><b>~700</b><span>Residences, 3 to 4 BHK only</span></div>
-    </div>
-    <div class="vs">
-      <div class="vs-a">
-        <small>The usual "onwards" listing</small>
-        <b>₹1.2–1.5 Cr*</b>
-        <ul><li>Base rate only, with GST added later</li><li>Parking, club, legal and deposits left out</li><li>Larger flats "price on request"</li><li>Full cost only after you share your number</li></ul>
-      </div>
-      <div class="vs-b">
-        <small>Inspire, as priced here</small>
-        <b>₹1.59 Cr, all-inclusive</b>
-        <ul><li>GST and every charge already in the price</li><li>All four residence types priced openly</li><li>Floor rise stated: ₹25 per sq ft per floor, plus GST</li><li>Price any home below, floor by floor</li></ul>
-      </div>
+      <div><b>~700</b><span>Residences</span></div>
     </div>
   </div>
 </section>
@@ -621,8 +523,6 @@ p{margin:0}
 
       <div class="pricebar">
         <div>
-          <p class="pb-label">Choose a tower</p>
-          <div class="pb-towers" id="pbTowers" role="radiogroup" aria-label="Tower"></div>
           <p class="pb-label">Choose a floor</p>
           <div class="floors" id="floors" role="radiogroup" aria-label="Floor"></div>
           <p class="pb-hint">Higher floors add a floor rise of ₹25 per sq ft per floor, plus 5% GST.</p>
@@ -631,22 +531,18 @@ p{margin:0}
           <p class="pb-what" id="pbWhat">3 BHK on the 5th floor</p>
           <p class="pb-price num" id="pbPrice">₹1,60,51,410</p>
           <p class="pb-break num" id="pbBreak">₹1,59,00,000 + ₹1,51,410 floor rise with GST</p>
-          <dl class="pb-grid num">
-            <div><dt>Booking amount</dt><dd>₹3,15,000</dd></div>
-            <div><dt>Floor rise with GST</dt><dd id="pbRise">₹1,51,410</dd></div>
-            <div><dt>Home loan</dt><dd id="pbLoan">₹1,28,41,128</dd></div>
-            <div><dt>EMI a month</dt><dd id="pbEmi">₹1,11,438</dd></div>
-          </dl>
-          <p class="pb-emi-line"><span id="pbEmiBasis">With 20% down, 20 years at 8.5%</span>. EMI is indicative; your bank sets the rate.
-            <button type="button" id="emiToggle" aria-expanded="false" aria-controls="emiSet" style="all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:#fff;font-weight:600;margin-left:4px">Change</button></p>
-          <div class="emi-set" id="emiSet" hidden>
-            <label>Down payment %<select id="dp"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></label>
-            <label>Years<select id="tenure"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select></label>
-            <label>Rate %<input id="rate" type="number" step="0.05" min="5" max="15" value="8.5" inputmode="decimal"></label>
+          <div class="pb-emi">
+            EMI about <b class="num" id="pbEmi">₹1,11,438</b> a month <span id="pbEmiBasis" style="color:var(--on-forest-2)">with 20% down, 20 years at 8.5%</span>.
+            <button type="button" id="emiToggle" aria-expanded="false" aria-controls="emiSet" style="all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:#fff;font-weight:600;margin-left:4px">Change</button>
+            <div class="emi-set" id="emiSet" hidden>
+              <label>Down payment %<select id="dp"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></label>
+              <label>Years<select id="tenure"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select></label>
+              <label>Rate %<input id="rate" type="number" step="0.05" min="5" max="15" value="8.5" inputmode="decimal"></label>
+            </div>
           </div>
           <div class="pb-cta">
             <button class="btn btn-white" type="button" id="unlockPrices" hidden>Get floor-wise prices</button>
-            <a class="btn btn-white" id="sheetWa" href="#" target="_blank" rel="noopener">Check availability on WhatsApp</a>
+            <a class="btn btn-white" id="sheetWa" href="#" target="_blank" rel="noopener">Ask about this home</a>
             <a class="btn btn-ghost-f" href="#enquire">Book a site visit</a>
           </div>
         </div>
@@ -678,24 +574,13 @@ p{margin:0}
     </div>
     <div class="cs-card rv" id="csCard">
       <div class="cs-top"><div><small>Salarpuria Inspire, New Town AA-IID</small><b>All-inclusive cost sheet</b></div><span data-date>November 2026</span></div>
-      <div class="cs-scroll"><table class="cs-table">
+      <table class="cs-table">
         <caption class="sr">All-inclusive price by floor and residence type</caption>
         <thead><tr id="csHead"></tr></thead>
         <tbody id="csBody"></tbody>
-      </table></div>
+      </table>
       <button class="cs-pill" type="button" id="csPill">Floors 3 to 12 in the full cost sheet</button>
     </div>
-  </div>
-</section>
-
-<section class="t9" id="tower-9">
-  <div class="wrap t9-in rv">
-    <div class="t9-badge" aria-hidden="true"><b>9</b><span>opens next</span></div>
-    <div>
-      <h3>Tower 9 priority list</h3>
-      <p>Tower 9 is the next to open, with 3 BHK Large and 4 BHK homes. People on the list hear first and get the first choice of floors and facing.</p>
-    </div>
-    <button class="btn btn-forest btn-lg" type="button" id="t9Btn">Join the Tower 9 list</button>
   </div>
 </section>
 
@@ -761,7 +646,6 @@ p{margin:0}
         <li><b>Windows</b><span>Aluminium or UPVC windows; glass railing on the main balcony</span></li>
         <li><b>Electrical</b><span>Modular switches; TV points in the living room and master bedroom</span></li>
         <li><b>Lifts</b><span>Two passenger lifts in every tower</span></li>
-        <li><b>Safety and backup</b><span>24×7 security, power backup and covered parking</span></li>
         <li><b>Structure</b><span>RCC frame on bored cast-in-situ piles</span></li>
       </ul>
     </div>
@@ -794,15 +678,6 @@ p{margin:0}
           <li><i class="lg-fut"></i><span><b>Later phase</b>Towers 1 to 4 and 12 to 14</span></li>
           <li><i class="lg-c"></i><span><b>Club Inspire and the podium</b>Club beside the main gate; podium in the middle</span></li>
         </ul>
-        <div class="typ">
-          <p class="t">Four homes on every floor</p>
-          <table><tbody>
-            <tr><td>A</td><td>3.5 BHK (3 BHK + study), 1,820 sq ft</td><td>₹2.05 Cr</td></tr>
-            <tr><td>B</td><td>4 BHK, 2,025 sq ft</td><td>₹2.20 Cr</td></tr>
-            <tr><td>C, D</td><td>3 BHK Large, 1,620–1,640 sq ft</td><td>₹1.85 Cr</td></tr>
-          </tbody></table>
-          <small>Towers 6, 8 and 11. Tower 10 has 3 BHK Large homes in A and B and the 1,442 sq ft 3 BHK in C and D. All-inclusive starting prices; layouts are indicative and vary by tower.</small>
-        </div>
         <div class="tplans"><p>Typical floor plans</p><div id="tplanBtns"></div></div>
       </div>
     </div>
@@ -826,12 +701,7 @@ p{margin:0}
         <li><span>Ecospace Business Park</span><b>7.2 km</b></li>
         <li><span>Tata Medical Center</span><b>7.8 km</b></li>
       </ul>
-      <dl class="around">
-        <div><dt>Schools</dt><dd>DPS Megacity, Narayana, Orchids, The Newtown School</dd></div>
-        <div><dt>Hospitals</dt><dd>Charnock Hospital, Tata Medical Center</dd></div>
-        <div><dt>Work</dt><dd>Sector V and the New Town IT hubs</dd></div>
-        <div><dt>Next door</dt><dd>Silveroak Estate; roads, drainage, schools and shops already in place</dd></div>
-      </dl>
+      <p class="loc-note">Schools close by include DPS Megacity and The Newtown School.</p>
     </div>
     <div style="display:flex;flex-direction:column">
       <div class="map" style="flex:1">
@@ -842,18 +712,6 @@ p{margin:0}
         <a class="btn btn-white" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tali%20Park%2C%20Action%20Area%20IID%2C%20New%20Town%2C%20Kolkata%20700136">Open in Google Maps</a>
         <a class="btn btn-ghost-f" href="#enquire">Book a site visit</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-mist" id="buying">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="kicker">Buying at Inspire</span><h2>Simple, and nothing extra to pay.</h2></div></div>
-    <div class="buy rv">
-      <div><h3>No brokerage</h3><p>You pay nothing on top of the developer's all-inclusive price.</p></div>
-      <div><h3>Pay the developer directly</h3><p>The booking amount and every instalment go straight to the developer.</p></div>
-      <div><h3>Live availability</h3><p>Ask for the units still open on your floor in Towers 6, 8, 10 and 11.</p></div>
-      <div><h3>One advisor throughout</h3><p>The same person from your site visit to registration.</p></div>
     </div>
   </div>
 </section>
@@ -870,24 +728,22 @@ p{margin:0}
       </dl>
       <figure class="ph enq-img"><img src="images/adventure.webp" alt="Adventure play zone in the green belt" loading="lazy" width="606" height="458"></figure>
     </div>
-    <div id="formHome" class="rv">
-    <form class="form" id="visitForm" novalidate>
+    <form class="form rv" id="visitForm" novalidate>
       <h3>Send an enquiry</h3>
-      <p class="sub">The price list and plans download as soon as you send this.</p>
+      <p class="sub">The price list and plans download as soon as you confirm your email.</p>
       <p class="enq-from" id="enqFrom" hidden></p>
       <div class="field"><label for="vName">Your name</label><input id="vName" autocomplete="name" required><span class="err" id="vNameErr"></span></div>
       <div class="field"><label for="vMobile">Mobile number</label><div class="phn"><span>+91</span><input id="vMobile" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" required></div><span class="err" id="vMobileErr"></span></div>
-      <div class="field" style="grid-column:1/-1"><label for="vEmail">Email (optional)</label><input id="vEmail" type="email" autocomplete="email" placeholder="you@example.com"><span class="err" id="vEmailErr"></span></div>
+      <div class="field" style="grid-column:1/-1"><label for="vEmail">Email</label><input id="vEmail" type="email" autocomplete="email" placeholder="We send a 6-digit code here" required><span class="err" id="vEmailErr"></span></div>
       <div class="field"><label for="vType">Interested in</label><select id="vType"></select></div>
       <div class="field"><label for="vWhen">Site visit</label><select id="vWhen"><option>No visit yet</option><option>This weekend</option><option>A weekday this week</option><option>Call me to fix a time</option></select></div>
       <div class="form-foot">
         <button class="btn btn-forest btn-lg" type="submit" id="enqBtn">Send enquiry</button>
-        <p>No code, no waiting. Your number is never shared.</p>
+        <p>Your number is never shared.</p>
       </div>
       <p class="partner-line">Enquiries on this page are handled by Aten Realty, an authorised channel partner for Salarpuria Inspire (WBRERA/A/WES/2025/000868). There is no brokerage to pay.</p>
       <div class="done" id="done" hidden></div>
     </form>
-    </div>
   </div>
 </section>
 
@@ -898,8 +754,6 @@ p{margin:0}
       <details open><summary>Are the prices really all-inclusive?</summary><div class="ans">Yes. The 1st-floor prices of ₹1.59 Cr, ₹1.85 Cr, ₹2.05 Cr and ₹2.20 Cr include GST and all charges. Higher floors add a floor rise of ₹25 per sq ft per floor, plus 5% GST, which is shown above for every floor.</div></details>
       <details><summary>How much do I pay to book?</summary><div class="ans">₹3,15,000 for every residence type, paid directly to the developer. It counts towards your own share of the price.</div></details>
       <details><summary>Which towers have which homes?</summary><div class="ans">The 3 BHK (1,442 sq ft) is in Tower 10. The 3 BHK Large is in Towers 6, 8, 10 and 11. The 3.5 BHK and 4 BHK are in Towers 6, 8 and 11. Tower 9, opening next, has 3 BHK Large and 4 BHK homes.</div></details>
-      <details><summary>Which towers can I book today?</summary><div class="ans">Towers 6, 8, 10 and 11. Tower 9 opens next; join the Tower 9 list above to hear first and get the first choice of floors.</div></details>
-      <details><summary>Why do other websites show ₹1.2–1.5 Cr?</summary><div class="ans">Those are usually base rates before GST, parking, club, legal and other charges. The prices here are the full amount.</div></details>
       <details><summary>What is the difference between carpet area and the size in the price list?</summary><div class="ans">Carpet area is the usable floor inside your walls. The size in the price list is the chargeable area, which also counts balconies, walls and a share of common areas. A 4 BHK has 1,333 sq ft of carpet area and is priced on 2,025 sq ft.</div></details>
       <details><summary>What is the RERA number and possession date?</summary><div class="ans">The project is registered as WBRERA/P/NOR/2026/004304, with a RERA possession date of August 2031. You can check it at <a class="link" href="https://rera.wb.gov.in" target="_blank" rel="noopener">rera.wb.gov.in</a>.</div></details>
       <details><summary>Are all the amenities ready with Phase I?</summary><div class="ans">Most are. A few, such as the podium pool, BBQ area, pet park and co-working space, come with later phases. They are marked with a dashed outline on this page.</div></details>
@@ -923,7 +777,7 @@ p{margin:0}
       </div>
       <div>
         <h4>Talk to us</h4>
-        <ul><li><a data-tel href="tel:+919903611999">+91 99036 11999</a></li><li><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#cost-sheet" id="costFoot">Cost sheet (PDF)</a></li></ul>
+        <ul><li><a data-tel href="tel:+919903611999">+91 99036 11999</a></li><li><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#enquire" id="costFoot">Cost sheet (PDF)</a></li></ul>
       </div>
     </div>
     <div class="devs">
@@ -947,10 +801,22 @@ p{margin:0}
   <a class="btn btn-forest" href="#enquire">Enquire</a>
 </nav>
 
-<dialog class="enq-dlg" id="enqDlg" aria-label="Enquire about Salarpuria Inspire">
-  <button class="x" type="button" id="enqClose" aria-label="Close">×</button>
-  <div class="enq-dlg-logos"><img src="logos/inspire.png" alt="Inspire" width="206" height="140"><img src="logos/salarpuria.png" alt="Salarpuria Group" width="373" height="100"></div>
-  <div id="enqDlgBody"></div>
+<dialog class="ul" id="ul" aria-labelledby="ulTitle">
+  <div class="ul-in">
+    <button class="x" type="button" id="ulClose" aria-label="Close">×</button>
+    <div class="ul-logos"><img src="logos/inspire.png" alt="Inspire" width="206" height="140"><img src="logos/salarpuria.png" alt="Salarpuria Group" width="373" height="100"></div>
+    <div id="ulStep2">
+      <h3 id="ulTitle">Check your email</h3>
+      <p class="ul-lede">Enter the 6-digit code we sent to <b id="ulEmailShow"></b>. It can take a minute; check spam too.</p>
+      <form id="ulCodeForm" novalidate>
+        <div class="field"><label for="fCode">Code</label><input id="fCode" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
+        <p class="ul-err" id="ulErr2" role="alert"></p>
+        <button class="btn btn-forest btn-lg" type="submit" id="ulCheck">Confirm and download</button>
+        <p class="ul-small"><button type="button" id="ulResend">Send a new code</button> or <button type="button" id="ulBack">change your email</button></p>
+        <p class="ul-small">The code is sent by Aten Realty, the authorised channel partner handling your enquiry.</p>
+      </form>
+    </div>
+  </div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -1017,7 +883,7 @@ const store = {
   json(k) { try { return JSON.parse(this.get(k) || 'null'); } catch { return null; } },
 };
 
-const state = { type: '3', tower: 6, floor: 5, dp: 20, tenure: 20, rate: 8.5, unlocked: false, items: {} };
+const state = { type: '3', floor: 5, dp: 20, tenure: 20, rate: 8.5, unlocked: false, items: {} };
 const rise = () => CONFIG.floorRisePerSqft;
 const gst = () => CONFIG.floorRiseGst;
 const pricesOpen = () => true;
@@ -1098,21 +964,15 @@ function render() {
   $('#uTowers').innerHTML = t.towers.map(n => `<span class="tw">Tower ${n}</span>`).join('') + (t.next ? `<span class="tw tw-next">Tower ${CONFIG.towerNext}, opening next</span>` : '');
 
   $$('#floors .fl').forEach(b => { const on = +b.dataset.floor === state.floor; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
-  if (!t.towers.includes(state.tower)) state.tower = t.towers[0];
-  $('#pbTowers').innerHTML = t.towers.map(n => `<button type="button" class="twc" role="radio" data-tower="${n}" aria-checked="${n === state.tower}">T${n}</button>`).join('') +
-    (t.next ? `<button type="button" class="twc next" data-next="1">T${CONFIG.towerNext} opens next</button>` : '');
-  $('#pbWhat').textContent = `${t.name}, Tower ${state.tower}, ${ord(state.floor)} floor`;
+  $('#pbWhat').textContent = `${t.name} on the ${ord(state.floor)} floor`;
 
   const priceEl = $('#pbPrice'), emiEl = $('#pbEmi');
   if (open) {
     const p = priceOf(t, state.floor);
     priceEl.textContent = inr(p.total);
     $('#pbBreak').textContent = state.floor === 1 ? 'Starting price, no floor rise on the 1st floor' : `${inr(t.base)} + ${inr(p.rise)} floor rise with GST`;
-    const loan = p.total * (1 - state.dp / 100);
-    emiEl.textContent = inr(emi(loan, state.rate, state.tenure));
-    $('#pbRise').textContent = state.floor === 1 ? '₹0' : '+' + inr(p.rise);
-    $('#pbLoan').textContent = inr(loan);
-    $('#sheetWa').href = wa(`Hi, I'm interested in a ${t.name} (${t.sizeShow}) in Tower ${state.tower}, ${ord(state.floor)} floor, at Salarpuria Inspire. The page shows ${inr(p.total)} all-inclusive. Please share the open units and the cost sheet.`);
+    emiEl.textContent = inr(emi(p.total * (1 - state.dp / 100), state.rate, state.tenure));
+    $('#sheetWa').href = wa(`Hi, I'm interested in a ${t.name} (${t.sizeShow}) on the ${ord(state.floor)} floor at Salarpuria Inspire. The page shows ${inr(p.total)} all-inclusive. Please share the open units.`);
   } else {
     // placeholder only: the real floor-wise number is not known to the page yet
     priceEl.textContent = inr(t.base).slice(0, 2) + ',••,••,•••';
@@ -1121,7 +981,7 @@ function render() {
   }
   [priceEl, emiEl].forEach(el => el.classList.toggle('blurtxt', !open));
   if (!open && state.floor === 1) { priceEl.textContent = inr(t.base); priceEl.classList.remove('blurtxt'); }
-  $('#pbEmiBasis').textContent = `With ${state.dp}% down, ${state.tenure} years at ${state.rate}%`;
+  $('#pbEmiBasis').textContent = `with ${state.dp}% down, ${state.tenure} years at ${state.rate}%`;
   $('#unlockPrices').hidden = open;
   $('#sheetWa').hidden = !open;
 }
@@ -1141,31 +1001,14 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
 /* ---------- gated actions: locked items send people to the enquiry form ---------- */
 function gate(label, fn) { if (state.unlocked) fn(); else goEnquiry(label); }
-const enqDlg = $('#enqDlg');
-function openEnquiry(label) {
-  state.source = label || null;
-  const note = $('#enqFrom');
-  if (label) { note.textContent = /priority list/i.test(label) ? `You're joining the ${label}. We'll call you before it opens.` : `You asked for: ${label}. Send this enquiry and it downloads straight away.`; note.hidden = false; }
-  else note.hidden = true;
-  $('#done').hidden = true;
+function goEnquiry(label) {
+  state.source = label;
+  const note = $('#enqFrom'); note.textContent = `You asked for: ${label}. Send this enquiry and it downloads straight away.`; note.hidden = false;
   const form = $('#visitForm');
-  if (form.parentElement !== $('#enqDlgBody')) $('#enqDlgBody').appendChild(form);
-  if (!enqDlg.open) enqDlg.showModal();
-  setTimeout(() => $(state.unlocked && $('#vName').value ? '#enqBtn' : '#vName').focus(), 60);
+  form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  form.classList.remove('enq-flash'); void form.offsetWidth; form.classList.add('enq-flash');
+  setTimeout(() => $('#vName').focus({ preventScroll: true }), 450);
 }
-const goEnquiry = openEnquiry;
-// the form goes back to its place on the page when the popup closes
-enqDlg.addEventListener('close', () => { $('#formHome').appendChild($('#visitForm')); });
-$('#enqClose').addEventListener('click', () => enqDlg.close());
-enqDlg.addEventListener('click', e => { if (e.target === enqDlg) enqDlg.close(); });
-// every "Enquire" / "Book a site visit" link opens the popup instead of scrolling
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href="#enquire"]');
-  if (!a) return;
-  e.preventDefault();
-  openEnquiry(null);
-  if (/site visit/i.test(a.textContent)) { const w = $('#vWhen'); if (/^No visit/.test(w.value)) w.selectedIndex = 1; }
-});
 function downloadPack() {
   const u = state.items.pack;
   if (!u) { const c = state.items['cost-sheet']; if (c) window.open(c, '_blank', 'noopener'); return false; }
@@ -1200,44 +1043,44 @@ function renderCostCard() {
 $('#csBtn').addEventListener('click', () => gate('Cost sheet', downloadPack));
 $('#csPill').addEventListener('click', () => gate('Cost sheet', downloadPack));
 
-/* ---------- hero price board, tower chips, Tower 9 list ---------- */
-$('#board').innerHTML = CONFIG.types.map(t => `<li><span>${t.name}<small>${t.sizeShow}, ${t.rooms.split(', ')[1] || t.rooms}</small></span><b>${crore(t.base)}</b></li>`).join('');
-$('#heroTowers').innerHTML = CONFIG.towersOpen.map(n => `<a href="#residences" data-tower="${n}">T${n}</a>`).join('') + (CONFIG.towerNext ? `<a href="#tower-9" class="next">T${CONFIG.towerNext} next</a>` : '');
-$('#heroTowers').addEventListener('click', e => {
-  const a = e.target.closest('[data-tower]'); if (!a) return;
-  const n = +a.dataset.tower; state.tower = n;
-  if (!T(state.type).towers.includes(n)) state.type = CONFIG.types.find(t => t.towers.includes(n)).id;
-  render();
-});
-$('#pbTowers').addEventListener('click', e => {
-  const b = e.target.closest('.twc'); if (!b) return;
-  if (b.dataset.next) { goEnquiry(`Tower ${CONFIG.towerNext} priority list`); return; }
-  state.tower = +b.dataset.tower; render();
-});
-$('#t9Btn').addEventListener('click', () => goEnquiry(`Tower ${CONFIG.towerNext} priority list`));
-
 /* ---------- EMI settings ---------- */
 $('#emiToggle').addEventListener('click', e => { const s = $('#emiSet'); s.hidden = !s.hidden; e.currentTarget.setAttribute('aria-expanded', String(!s.hidden)); e.currentTarget.textContent = s.hidden ? 'Change' : 'Done'; });
 $('#dp').addEventListener('change', e => { state.dp = +e.target.value; render(); });
 $('#tenure').addEventListener('change', e => { state.tenure = +e.target.value; render(); });
 $('#rate').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0 && v < 30) { state.rate = v; render(); } });
 
-/* ---------- enquiry: form → project.enquire (no code) → ZIP download ---------- */
+/* ---------- enquiry: form → email code → project.unlock → ZIP download ---------- */
+const ul = $('#ul');
 let flow = null; // { action, contact }
 const cleanMobile = v => { let d = String(v || '').replace(/\D/g, ''); if (d.length > 10 && d.startsWith('91')) d = d.slice(2); else if (d.length > 10 && d.startsWith('0')) d = d.slice(1); return d.slice(0, 10); };
 const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '').trim());
 const busy = (btn, on, text) => { btn.disabled = on; if (text) btn.textContent = text; };
 
+$('#ulClose').addEventListener('click', () => ul.close());
+$('#fCode').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6));
 $('#vMobile').addEventListener('input', e => e.target.value = cleanMobile(e.target.value));
 $('#vType').innerHTML = CONFIG.types.map(t => `<option value="${t.name}">${t.name}, from ${crore(t.base)}</option>`).join('') + '<option value="Not sure yet">Not sure yet</option>';
 (() => { const c = store.json(KEYS.contact); if (c) { $('#vName').value = c.name || ''; $('#vMobile').value = c.mobile || ''; $('#vEmail').value = c.email || ''; } })();
 
+async function doUnlock(contact, action) {
+  const r = await api('project.unlock', {
+    project_slug: CONFIG.projectSlug, project_title: CONFIG.projectTitle, action,
+    name: contact.name, phone: '+91' + contact.mobile,
+  });
+  applyUnlock(r.items || {});
+  return r;
+}
 function applyUnlock(items) {
   state.unlocked = true; state.items = items;
   store.set(KEYS.unlock, JSON.stringify({ items, at: Date.now() }));
   render(); renderGated(); renderCostCard();
 }
+function askCode(email) {
+  $('#ulEmailShow').textContent = email; $('#fCode').value = ''; $('#ulErr2').textContent = '';
+  ul.showModal(); $('#fCode').focus();
+}
 function finishEnquiry() {
+  if (ul.open) ul.close();
   const got = downloadPack();
   const d = $('#done'), c = flow.contact, visit = !/^No visit/.test($('#vWhen').value);
   d.innerHTML = (got ? 'Thank you. Your price list and plans are downloading as a ZIP file. ' : 'Thank you. Prices and plans are open on this page. ') +
@@ -1256,7 +1099,7 @@ $('#visitForm').addEventListener('submit', async e => {
   const checks = [
     [n, '#vNameErr', !!contact.name, 'Enter your name.'],
     [m, '#vMobileErr', /^[6-9]\d{9}$/.test(contact.mobile), 'Enter a 10-digit mobile number.'],
-    [em, '#vEmailErr', !contact.email || validEmail(contact.email), 'Enter a valid email address, or leave it empty.'],
+    [em, '#vEmailErr', validEmail(contact.email), 'Enter a valid email address.'],
   ];
   let first = null;
   checks.forEach(([el, errSel, ok, msg]) => { $(errSel).textContent = ok ? '' : msg; ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); if (!ok && !first) first = el; });
@@ -1270,15 +1113,37 @@ $('#visitForm').addEventListener('submit', async e => {
 
   const btn = $('#enqBtn'); busy(btn, true, 'Sending…');
   try {
-    const r = await api('project.enquire', {
-      project_slug: CONFIG.projectSlug, project_title: CONFIG.projectTitle, action,
-      name: contact.name, phone: '+91' + contact.mobile, email: contact.email,
-    }, false);
-    applyUnlock(r.items || {});
-    finishEnquiry();
-  } catch (x) { $('#vMobileErr').textContent = x.message; }
+    const verified = store.json(KEYS.contact + '_verified');
+    if (store.get(KEYS.token) && verified === contact.email) {
+      try { await doUnlock(contact, action); finishEnquiry(); return; }
+      catch (x) { if (x.status !== 401) throw x; store.set(KEYS.token, null); }
+    }
+    await api('verify.send', { email: contact.email, name: contact.name, phone: '+91' + contact.mobile }, false);
+    askCode(contact.email);
+  } catch (x) { $('#vEmailErr').textContent = x.message; }
   finally { busy(btn, false, 'Send enquiry'); }
 });
+
+$('#ulCodeForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('#fCode').value.trim(), err = $('#ulErr2'), c = flow.contact;
+  if (!/^\d{6}$/.test(code)) { err.textContent = 'Enter the 6-digit code from the email.'; return; }
+  const btn = $('#ulCheck'); busy(btn, true, 'Checking…');
+  try {
+    const r = await api('verify.check', { email: c.email, otp: code, name: c.name, phone: '+91' + c.mobile }, false);
+    store.set(KEYS.token, r.token);
+    store.set(KEYS.contact + '_verified', JSON.stringify(c.email));
+    await doUnlock(c, flow.action);
+    finishEnquiry();
+  } catch (x) { err.textContent = x.message; }
+  finally { busy(btn, false, 'Confirm and download'); }
+});
+$('#ulResend').addEventListener('click', async () => {
+  const c = flow.contact;
+  try { await api('verify.send', { email: c.email, name: c.name, phone: '+91' + c.mobile }, false); $('#ulErr2').textContent = ''; toast('A new code is on its way.'); }
+  catch (x) { $('#ulErr2').textContent = x.message; }
+});
+$('#ulBack').addEventListener('click', () => { ul.close(); $('#vEmail').focus(); });
 
 /* ---------- contacts ---------- */
 const hello = wa('Hi, I am interested in Salarpuria Inspire, New Town.');
