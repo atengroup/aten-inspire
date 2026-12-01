@@ -395,6 +395,20 @@ p{margin:0}
 .legal{margin-top:44px;font-size:12.5px;color:var(--muted);display:grid;gap:8px;max-width:110ch}
 .legal b{color:var(--ink-2);font-weight:600}
 
+/* Enquiry popup */
+.enq-dlg{border:0;padding:0;width:min(640px,94vw);max-height:92vh;overflow:auto;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(14,24,19,.45)}
+.enq-dlg::backdrop{background:rgba(14,24,19,.72);backdrop-filter:blur(3px)}
+.enq-dlg[open]{animation:dlgIn .35s var(--ease)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.enq-dlg .x{all:unset;position:absolute;top:12px;right:12px;z-index:2;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:200;line-height:1;color:var(--ink-2)}
+.enq-dlg .x:hover{color:var(--ink)}
+.enq-dlg .x:focus-visible{outline:2px solid var(--leaf)}
+.enq-dlg-logos{display:flex;align-items:center;gap:16px;padding:22px 40px 0}
+.enq-dlg-logos img{height:28px;width:auto}
+.enq-dlg-logos img + img{height:20px}
+.enq-dlg .form{border:0;padding:22px 40px 36px}
+@media (max-width:720px){.enq-dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0}.enq-dlg-logos{padding:18px 20px 0}.enq-dlg .form{padding:18px 20px 28px}}
+
 /* Floating + mobile bar */
 .float{position:fixed;right:22px;bottom:22px;z-index:50}
 .wa{width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
@@ -856,7 +870,8 @@ p{margin:0}
       </dl>
       <figure class="ph enq-img"><img src="images/adventure.webp" alt="Adventure play zone in the green belt" loading="lazy" width="606" height="458"></figure>
     </div>
-    <form class="form rv" id="visitForm" novalidate>
+    <div id="formHome" class="rv">
+    <form class="form" id="visitForm" novalidate>
       <h3>Send an enquiry</h3>
       <p class="sub">The price list and plans download as soon as you send this.</p>
       <p class="enq-from" id="enqFrom" hidden></p>
@@ -872,6 +887,7 @@ p{margin:0}
       <p class="partner-line">Enquiries on this page are handled by Aten Realty, an authorised channel partner for Salarpuria Inspire (WBRERA/A/WES/2025/000868). There is no brokerage to pay.</p>
       <div class="done" id="done" hidden></div>
     </form>
+    </div>
   </div>
 </section>
 
@@ -907,7 +923,7 @@ p{margin:0}
       </div>
       <div>
         <h4>Talk to us</h4>
-        <ul><li><a data-tel href="tel:+919903611999">+91 99036 11999</a></li><li><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#enquire" id="costFoot">Cost sheet (PDF)</a></li></ul>
+        <ul><li><a data-tel href="tel:+919903611999">+91 99036 11999</a></li><li><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#cost-sheet" id="costFoot">Cost sheet (PDF)</a></li></ul>
       </div>
     </div>
     <div class="devs">
@@ -931,6 +947,11 @@ p{margin:0}
   <a class="btn btn-forest" href="#enquire">Enquire</a>
 </nav>
 
+<dialog class="enq-dlg" id="enqDlg" aria-label="Enquire about Salarpuria Inspire">
+  <button class="x" type="button" id="enqClose" aria-label="Close">×</button>
+  <div class="enq-dlg-logos"><img src="logos/inspire.png" alt="Inspire" width="206" height="140"><img src="logos/salarpuria.png" alt="Salarpuria Group" width="373" height="100"></div>
+  <div id="enqDlgBody"></div>
+</dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <dialog class="lb" id="lb" aria-label="Enlarged image">
@@ -1120,14 +1141,31 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
 /* ---------- gated actions: locked items send people to the enquiry form ---------- */
 function gate(label, fn) { if (state.unlocked) fn(); else goEnquiry(label); }
-function goEnquiry(label) {
-  state.source = label;
-  const note = $('#enqFrom'); note.textContent = /priority list/i.test(label) ? `You're joining the ${label}. We'll call you before it opens.` : `You asked for: ${label}. Send this enquiry and it downloads straight away.`; note.hidden = false;
+const enqDlg = $('#enqDlg');
+function openEnquiry(label) {
+  state.source = label || null;
+  const note = $('#enqFrom');
+  if (label) { note.textContent = /priority list/i.test(label) ? `You're joining the ${label}. We'll call you before it opens.` : `You asked for: ${label}. Send this enquiry and it downloads straight away.`; note.hidden = false; }
+  else note.hidden = true;
+  $('#done').hidden = true;
   const form = $('#visitForm');
-  form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-  form.classList.remove('enq-flash'); void form.offsetWidth; form.classList.add('enq-flash');
-  setTimeout(() => $('#vName').focus({ preventScroll: true }), 450);
+  if (form.parentElement !== $('#enqDlgBody')) $('#enqDlgBody').appendChild(form);
+  if (!enqDlg.open) enqDlg.showModal();
+  setTimeout(() => $(state.unlocked && $('#vName').value ? '#enqBtn' : '#vName').focus(), 60);
 }
+const goEnquiry = openEnquiry;
+// the form goes back to its place on the page when the popup closes
+enqDlg.addEventListener('close', () => { $('#formHome').appendChild($('#visitForm')); });
+$('#enqClose').addEventListener('click', () => enqDlg.close());
+enqDlg.addEventListener('click', e => { if (e.target === enqDlg) enqDlg.close(); });
+// every "Enquire" / "Book a site visit" link opens the popup instead of scrolling
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#enquire"]');
+  if (!a) return;
+  e.preventDefault();
+  openEnquiry(null);
+  if (/site visit/i.test(a.textContent)) { const w = $('#vWhen'); if (/^No visit/.test(w.value)) w.selectedIndex = 1; }
+});
 function downloadPack() {
   const u = state.items.pack;
   if (!u) { const c = state.items['cost-sheet']; if (c) window.open(c, '_blank', 'noopener'); return false; }
