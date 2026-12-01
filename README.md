@@ -1,6 +1,7 @@
 # aten-inspire
 
-Landing page for **Salarpuria Inspire** by Aten Realty, live at **https://inspire.atengroup.co**.
+Landing page for **Salarpuria Inspire**, live at **https://inspire.atengroup.co**.
+It is styled in Salarpuria and Inspire branding. Aten Realty appears only as the disclosed authorised channel partner, in the enquiry form, the FAQ, the code email box and the footer. Keep that disclosure: WB-RERA requires the agent's name and registration on channel-partner ads.
 
 ```
 site/          → the website (Cloudflare Pages serves only this folder)
